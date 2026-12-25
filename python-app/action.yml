@@ -1,0 +1,20 @@
+name: Build a Python app image
+description: Builds a container image from the calling repository's code, using the Dockerfile kept here.
+
+inputs:
+  tag:
+    description: Name and version for the image, for example my-app:1.2.0.
+    required: true
+  context:
+    description: Folder that holds pyproject.toml, uv.lock and app.
+    default: "."
+
+runs:
+  using: composite
+  steps:
+    - shell: bash
+      env:
+        TAG: ${{ inputs.tag }}
+        CONTEXT: ${{ inputs.context }}
+        DOCKER_BUILDKIT: "1"
+      run: docker build --file "$GITHUB_ACTION_PATH/Dockerfile" --tag "$TAG" "$CONTEXT"

@@ -1,0 +1,7 @@
+# Only these files can enter the image, so a local .env never can.
+*
+!pyproject.toml
+!uv.lock
+!app
+**/__pycache__
+**/.env*
