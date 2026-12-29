@@ -1,5 +1,5 @@
 # Builds the API and the worker. The build context is the code repo. See build.sh.
-FROM mcr.microsoft.com/dotnet/sdk:10.0-alpine AS build
+FROM mcr.microsoft.com/dotnet/sdk:11.0-alpine AS build
 WORKDIR /src
 # Project files first, so packages are downloaded again only when they change.
 COPY global.json Directory.Build.props ./
@@ -14,7 +14,7 @@ RUN dotnet publish src/PowerOps.Api -c Release --no-restore -o /out/api \
  && dotnet publish src/PowerOps.Worker -c Release --no-restore -o /out/worker
 
 # Not Alpine: the SQL Server client needs ICU, which this image already has.
-FROM mcr.microsoft.com/dotnet/aspnet:10.0 AS runtime
+FROM mcr.microsoft.com/dotnet/aspnet:11.0 AS runtime
 WORKDIR /app
 ENV URLS=http://+:8080 ASPNETCORE_HTTP_PORTS= DOTNET_EnableDiagnostics=0
 EXPOSE 8080

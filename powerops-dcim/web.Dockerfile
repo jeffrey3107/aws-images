@@ -1,6 +1,6 @@
 # Builds the web app and serves it with nginx, which also forwards API calls.
 # The build context is the code repo. "images" is this repo. See build.sh.
-FROM node:22-alpine AS build
+FROM node:26-alpine AS build
 WORKDIR /web
 COPY src/powerops-web/package.json src/powerops-web/package-lock.json ./
 RUN npm ci --no-audit --no-fund
