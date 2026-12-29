@@ -4,6 +4,12 @@ updates:
     directories: ["/python-app", "/powerops-dcim"]
     schedule: { interval: monthly }
     groups: { all: { patterns: ["*"] } }
+    # The apps set these versions. Move them together with the app, then raise the limit here.
+    # By version, because Dependabot does not label tags such as 11.0-alpine as major.
+    ignore:
+      - { dependency-name: "dotnet/*", versions: [">= 11"] }
+      - { dependency-name: "node", versions: [">= 23"] }
+      - { dependency-name: "python", versions: [">= 3.14"] }
   - package-ecosystem: github-actions
     directories: ["/"]
     schedule: { interval: monthly }
