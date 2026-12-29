@@ -1,0 +1,39 @@
+name: Check
+
+# Lints the Dockerfiles and builds the PowerOps images from its public code. Nothing is pushed anywhere.
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  lint:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - run: shellcheck powerops-dcim/build.sh
+      - run: |
+          for f in python-app/Dockerfile powerops-dcim/*.Dockerfile; do
+            docker build --check --file "$f" .
+          done
+
+  powerops:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          path: aws-images
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          repository: jeffrey3107/powerops-dcim
+          path: powerops-dcim
+      - run: aws-images/powerops-dcim/build.sh

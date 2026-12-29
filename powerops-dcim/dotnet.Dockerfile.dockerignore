@@ -1,0 +1,8 @@
+*
+!global.json
+!Directory.Build.props
+!src
+src/powerops-web
+**/bin
+**/obj
+**/.env*

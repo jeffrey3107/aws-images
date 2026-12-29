@@ -1,0 +1,5 @@
+*
+!src/powerops-web
+**/node_modules
+**/dist
+**/.env*
