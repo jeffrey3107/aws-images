@@ -20,7 +20,7 @@ jobs:
       - run: shellcheck powerops-dcim/build.sh
       - run: |
           for f in python-app/Dockerfile powerops-dcim/*.Dockerfile; do
-            docker build --check --file "$f" .
+            docker build --check --build-context images=powerops-dcim --file "$f" .
           done
 
   powerops:
